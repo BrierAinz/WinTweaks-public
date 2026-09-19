@@ -1,8 +1,26 @@
+<div align="center">
+
+<img src="./assets/banner.svg" width="100%" alt="WinTweaks - inspectable Windows optimization plans">
+
+<br>
+
+[![Safety](https://img.shields.io/badge/SAFETY-plan--only-73C2FB?style=flat-square)](./README.md#important)
+[![Dry run](https://img.shields.io/badge/ENTRYPOINT-DryRun-9BE28F?style=flat-square)](./README.md#quick-start)
+[![CI](https://img.shields.io/github/actions/workflow/status/BrierAinz/WinTweaks-public/ps-syntax.yml?branch=main&style=flat-square&label=PowerShell%20Syntax)](https://github.com/BrierAinz/WinTweaks-public/actions)
+[![Rollback](https://img.shields.io/badge/ROLLBACK-contract--first-D6B86A?style=flat-square)](./README.md#plan-and-state-contract)
+[![License](https://img.shields.io/github/license/BrierAinz/WinTweaks-public?style=flat-square)](./LICENSE)
+
+<h3>Inspectable Windows optimization plans with explicit rollback boundaries.</h3>
+
+</div>
+
 # WinTweaks
 
 > **Pre-release Windows optimization toolkit.** The project is being hardened toward a public/open-source release with an emphasis on dry-run planning, reversibility and clear refusal paths.
 
 The design goal is straightforward: make every tweak inspectable, reversible where technically possible, and backed by an explicit rollback or refusal path rather than opaque "optimizer" behavior.
+
+<img src="./assets/safety-map.svg" width="100%" alt="WinTweaks safety flow: plan, inspect, verify and only then apply">
 
 **Current repository status:** public-safe snapshot · plan-only · mutation paths fail closed pending disposable-VM verification.
 

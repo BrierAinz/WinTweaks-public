@@ -1,0 +1,37 @@
+<svg width="1280" height="300" viewBox="0 0 1280 300" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title desc">
+  <title id="title">WinTweaks safety map</title>
+  <desc id="desc">Plan, inspect, verify, and only then allow a future apply path.</desc>
+  <rect width="1280" height="300" fill="#0A111D"/>
+  <g font-family="Segoe UI, Arial, sans-serif">
+    <text x="70" y="62" fill="#F5F8FB" font-size="32" font-weight="700">Safety flow</text>
+    <text x="70" y="94" fill="#9FB3C8" font-size="18">Current public snapshot stops at DryRun until live restore is certified in a disposable VM.</text>
+  </g>
+  <g transform="translate(70 135)" font-family="Segoe UI, Arial, sans-serif">
+    <g>
+      <rect width="220" height="96" rx="14" fill="#101F32" stroke="#73C2FB" stroke-width="2"/>
+      <text x="24" y="38" fill="#F5F8FB" font-size="24" font-weight="700">1. Plan</text>
+      <text x="24" y="68" fill="#B8C7D9" font-size="16">pure mode graph</text>
+    </g>
+    <path d="M238 48H300" stroke="#60788F" stroke-width="3"/>
+    <path d="M300 48L288 39V57L300 48Z" fill="#60788F"/>
+    <g transform="translate(318 0)">
+      <rect width="220" height="96" rx="14" fill="#101F32" stroke="#9BE28F" stroke-width="2"/>
+      <text x="24" y="38" fill="#F5F8FB" font-size="24" font-weight="700">2. Inspect</text>
+      <text x="24" y="68" fill="#B8C7D9" font-size="16">DryRun only</text>
+    </g>
+    <path d="M556 48H618" stroke="#60788F" stroke-width="3"/>
+    <path d="M618 48L606 39V57L618 48Z" fill="#60788F"/>
+    <g transform="translate(636 0)">
+      <rect width="220" height="96" rx="14" fill="#101F32" stroke="#D6B86A" stroke-width="2"/>
+      <text x="24" y="38" fill="#F5F8FB" font-size="24" font-weight="700">3. Verify</text>
+      <text x="24" y="68" fill="#B8C7D9" font-size="16">VM capture/restore</text>
+    </g>
+    <path d="M874 48H936" stroke="#60788F" stroke-width="3"/>
+    <path d="M936 48L924 39V57L936 48Z" fill="#60788F"/>
+    <g transform="translate(954 0)">
+      <rect width="220" height="96" rx="14" fill="#101F32" stroke="#E07A8D" stroke-width="2"/>
+      <text x="24" y="38" fill="#F5F8FB" font-size="24" font-weight="700">4. Apply</text>
+      <text x="24" y="68" fill="#B8C7D9" font-size="16">disabled for now</text>
+    </g>
+  </g>
+</svg>

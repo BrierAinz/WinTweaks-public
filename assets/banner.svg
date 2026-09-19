@@ -1,0 +1,39 @@
+<svg width="1280" height="360" viewBox="0 0 1280 360" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title desc">
+  <title id="title">WinTweaks</title>
+  <desc id="desc">Inspectable Windows optimization plans with dry-run safety and rollback boundaries.</desc>
+  <rect width="1280" height="360" rx="0" fill="#08111F"/>
+  <path d="M0 250C155 184 285 300 430 230C580 158 690 94 840 142C1032 204 1130 104 1280 76V360H0V250Z" fill="#0E2A3F"/>
+  <path d="M0 294C140 230 290 318 438 270C590 220 692 174 850 208C1038 248 1130 190 1280 154V360H0V294Z" fill="#132B24"/>
+  <g opacity=".24">
+    <path d="M88 70H1192" stroke="#73C2FB" stroke-width="1"/>
+    <path d="M88 132H1192" stroke="#73C2FB" stroke-width="1"/>
+    <path d="M88 194H1192" stroke="#73C2FB" stroke-width="1"/>
+    <path d="M88 256H1192" stroke="#73C2FB" stroke-width="1"/>
+    <path d="M180 38V318" stroke="#73C2FB" stroke-width="1"/>
+    <path d="M420 38V318" stroke="#73C2FB" stroke-width="1"/>
+    <path d="M660 38V318" stroke="#73C2FB" stroke-width="1"/>
+    <path d="M900 38V318" stroke="#73C2FB" stroke-width="1"/>
+    <path d="M1140 38V318" stroke="#73C2FB" stroke-width="1"/>
+  </g>
+  <rect x="78" y="70" width="1124" height="220" rx="18" fill="#0B1626" stroke="#1E6C8C" stroke-width="2"/>
+  <rect x="104" y="96" width="144" height="144" rx="18" fill="#101F32" stroke="#73C2FB" stroke-width="2"/>
+  <path d="M136 128H216V208H136V128Z" fill="#73C2FB" fill-opacity=".16" stroke="#73C2FB" stroke-width="6"/>
+  <path d="M176 128V208M136 168H216" stroke="#73C2FB" stroke-width="6"/>
+  <text x="286" y="146" fill="#F5F8FB" font-family="Segoe UI, Arial, sans-serif" font-size="62" font-weight="700">WinTweaks</text>
+  <text x="288" y="190" fill="#B8C7D9" font-family="Segoe UI, Arial, sans-serif" font-size="25">dry-run Windows optimization with explicit recovery contracts</text>
+  <g font-family="Segoe UI, Arial, sans-serif" font-size="18" font-weight="600">
+    <rect x="288" y="224" width="112" height="34" rx="17" fill="#17324A" stroke="#73C2FB"/>
+    <text x="314" y="247" fill="#D8F1FF">PLAN</text>
+    <rect x="416" y="224" width="128" height="34" rx="17" fill="#163226" stroke="#9BE28F"/>
+    <text x="445" y="247" fill="#E8FFE8">DRY RUN</text>
+    <rect x="560" y="224" width="130" height="34" rx="17" fill="#332A12" stroke="#D6B86A"/>
+    <text x="585" y="247" fill="#FFF0BF">ROLLBACK</text>
+    <rect x="706" y="224" width="156" height="34" rx="17" fill="#2A1820" stroke="#E07A8D"/>
+    <text x="733" y="247" fill="#FFE1E8">FAIL CLOSED</text>
+  </g>
+  <g transform="translate(1008 100)">
+    <rect width="150" height="150" rx="20" fill="#101F32" stroke="#D6B86A" stroke-width="2"/>
+    <path d="M75 26L121 47V79C121 110 101 132 75 142C49 132 29 110 29 79V47L75 26Z" fill="#D6B86A" fill-opacity=".16" stroke="#D6B86A" stroke-width="5"/>
+    <path d="M54 79L69 94L101 61" stroke="#9BE28F" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+</svg>
