@@ -1,0 +1,19 @@
+WinTweaks refactor gate
+=======================
+
+Run on 2026-09-03 using Windows PowerShell with -NoProfile.
+
+Test-DryRun.ps1
+DRYRUN_PASS filesystem_unchanged=true admin_not_required=true apply_modes_fail_closed=3
+
+Test-StateRoundTrip.ps1
+STATE_ROUNDTRIP_PASS registry=7 services=3 bcd=2 power=1 appx=manual-external
+
+Parser gate
+PARSE_PASS files=19 errors=0
+
+Safety confirmation
+No real tweak was applied. No registry, service, BCD, NIC, Appx, hibernation,
+restore-point, or power mutation command was invoked. Only DryRun and the
+fail-closed apply entrypoints were executed; state restore used injected
+in-memory adapters and its snapshot used an isolated TEMP file.

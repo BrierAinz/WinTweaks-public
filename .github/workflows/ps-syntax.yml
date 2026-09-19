@@ -1,0 +1,46 @@
+name: PowerShell Syntax Check
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  ps-syntax:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Check PowerShell syntax
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $scripts = Get-ChildItem -Path . -Filter *.ps1 -Recurse -File
+          Write-Host "Found $($scripts.Count) PowerShell scripts"
+          $failed = 0
+          foreach ($script in $scripts) {
+            $errors = $null
+            $null = [System.Management.Automation.Language.Parser]::ParseFile(
+              $script.FullName, [ref]$null, [ref]$errors
+            )
+            if ($errors.Count -gt 0) {
+              Write-Host "❌ $($script.FullName): $($errors.Count) errors" -ForegroundColor Red
+              $errors | ForEach-Object { Write-Host "  Line $($_.Extent.StartLineNumber): $($_.Message)" }
+              $failed++
+            } else {
+              Write-Host "✅ $($script.FullName)" -ForegroundColor Green
+            }
+          }
+          if ($failed -gt 0) {
+            Write-Host "`n$failed script(s) failed syntax check" -ForegroundColor Red
+            exit 1
+          }
+          Write-Host "`nAll scripts passed syntax check" -ForegroundColor Green

@@ -1,0 +1,25 @@
+# Backup files (never commit)
+backups/
+logs/
+*.bak
+*.bak.*
+*.old
+*.orig
+*.tmp
+*.swp
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.zip
+
+# Local environment and secrets
+.env
+.env.*
+!.env.example
+secrets/
+.secrets/
+credentials*.json
+client_secret*.json
+*.pem
+*.key
