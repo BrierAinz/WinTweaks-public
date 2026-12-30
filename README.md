@@ -1,70 +1,36 @@
-<div align="center">
+<picture><source media="(prefers-color-scheme: light)" srcset="./assets/hero-dia.svg"><img src="./assets/hero-noche.svg" width="100%" alt="WinTweaks · A watchmaker’s clock"></picture>
 
-<img src="./assets/banner.svg" width="100%" alt="WinTweaks - inspectable Windows optimization plans">
+[Español](./README.es.md)
 
-<br>
+**Preview Windows settings changes without applying them.**
 
-[![Safety](https://img.shields.io/badge/SAFETY-plan--only-73C2FB?style=flat-square)](./README.md#important)
-[![Dry run](https://img.shields.io/badge/ENTRYPOINT-DryRun-9BE28F?style=flat-square)](./README.md#quick-start)
-[![CI](https://img.shields.io/github/actions/workflow/status/BrierAinz/WinTweaks-public/ps-syntax.yml?branch=main&style=flat-square&label=PowerShell%20Syntax)](https://github.com/BrierAinz/WinTweaks-public/actions)
-[![Rollback](https://img.shields.io/badge/ROLLBACK-contract--first-D6B86A?style=flat-square)](./README.md#plan-and-state-contract)
-[![License](https://img.shields.io/github/license/BrierAinz/WinTweaks-public?style=flat-square)](./LICENSE)
+Run WinTweaks in PowerShell to compare three plans. Competitive adds network settings to Safe. Full adds privacy settings too. DryRun needs no administrator rights and creates no logs or backups.
 
-<h3>Inspectable Windows optimization plans with explicit rollback boundaries.</h3>
+<picture><source media="(prefers-color-scheme: light)" srcset="./assets/badges-dia.svg"><img src="./assets/badges-noche.svg" width="100%" alt="PowerShell · Plan only · MIT"></picture>
 
-</div>
+<img src="./assets/terminal.png" width="100%" alt="Safe, Competitive and Full all report False for MutatesSystem and RequiresAdministrator">
 
-# WinTweaks
+Only DryRun is enabled. Actual output of `.\WinTweaks.ps1 -Mode DryRun | Format-Table Mode,MutatesSystem,RequiresAdministrator`. These rows describe plans. All three apply modes are disabled.
 
-> **Pre-release Windows optimization toolkit.** The project is being hardened toward a public/open-source release with an emphasis on dry-run planning, reversibility and clear refusal paths.
+## Why use it?
 
-The design goal is straightforward: make every tweak inspectable, reversible where technically possible, and backed by an explicit rollback or refusal path rather than opaque "optimizer" behavior.
+See which settings a mode would touch and where automatic recovery stops. Removing an Appx package, for example, requires manual follow-up.
 
-<img src="./assets/safety-map.svg" width="100%" alt="WinTweaks safety flow: plan, inspect, verify and only then apply">
+## First minute · Quick start
 
-**Current repository status:** public-safe snapshot · plan-only · mutation paths fail closed pending disposable-VM verification.
-
----
-
-## ⚠️ Important
-
-- **Current safety state: plan-only.** `-Mode DryRun` is the only enabled
-  entrypoint. Safe/Competitive/Full fail closed before loading mutating code
-  until exact live capture and restore are verified in a disposable VM.
-- DryRun does not require Administrator and creates no logs or backups.
-- Appx removal is classified `manual-external`, not automatically reversible.
-- **Create a manual restore point** before first run: `sysdm.cpl` → System
-  Protection → Create. The script does this automatically when it can.
-- **Test on a non-production machine first** if you're paranoid.
-- **You break it, you own both halves.** MIT licensed, no warranty.
-
----
-
-## 🚀 Quick Start
-
-Only the following command is currently enabled; the historical apply examples
-below are retained as design documentation and fail closed before mutation.
+Open PowerShell in the repository directory. No administrator rights are required for this command.
 
 ```powershell
 .\WinTweaks.ps1 -Mode DryRun
-
-# Historical apply commands (currently disabled):
-# From an elevated PowerShell (Win+X → "Terminal (Admin)")
-cd "C:\path\to\WinTweaks"
-Set-ExecutionPolicy -Scope Process Bypass
-.\WinTweaks.ps1 -Mode Safe          # Conservative, no-regret tweaks
-.\WinTweaks.ps1 -Mode Competitive   # Aggressive, max FPS, may break some things
-.\WinTweaks.ps1 -Mode Full          # Everything including privacy/telemetry
-
-# To undo everything:
-.\WinTweaks-Restore.ps1
 ```
 
-The script writes to `logs/` and backs up every registry value to
-`backups/<timestamp>.reg` before touching it. You can audit everything.
+Inspect the plan before considering any changes. [PowerShell syntax checks](https://github.com/BrierAinz/WinTweaks-public/actions) cover syntax only.
 
-That paragraph describes the disabled legacy apply path. DryRun performs no
-filesystem or host writes, and the legacy restore is not certified exact.
+<picture><source media="(prefers-color-scheme: light)" srcset="./assets/divider-dia.svg"><img src="./assets/divider-noche.svg" width="100%" alt=""></picture>
+
+<p><picture><source media="(prefers-color-scheme: light)" srcset="./assets/flow-dia.svg"><img src="./assets/flow-noche.svg" width="100%" alt="DryRun → plan → inspect"></picture></p>
+
+## How the plan works
 
 ### Plan and state contract
 
@@ -81,32 +47,54 @@ provider adapters have been verified in a disposable VM, all apply modes fail
 before `Core.ps1` or any mutating module is loaded. The legacy restore script is
 retained for historical compatibility but is not an exact rollback mechanism.
 
----
 
-## 🧠 Modes Explained
 
-| Mode | What it does | Risk | Expected gain |
-|------|--------------|------|---------------|
-| **Safe** | Disable bloat services, Ultimate power plan, disable Game DVR, mouse acceleration, network throttling off | 🟢 None | 3-8% 1% lows, lower input lag |
-| **Competitive** | Safe + disable SysMain/Superfetch, MPO off, HAGS on, BCD timer tweaks, Nagle off, NIC power off, mouse polling optimization | 🟡 Some games/streaming tools may misbehave | 5-15% on poorly configured systems |
-| **Full** | Competitive + telemetry off, Cortana removed, bloat UWP apps uninstalled, all visual effects off | 🔴 Some Windows features broken (search, store apps) | Same FPS as Competitive + cleaner system |
+## Important
 
-> **Honest numbers:** if you already have a clean Windows install with the
-> NVIDIA/AMD drivers installed, you will see **0-5% improvement**. The
-> biggest gains come from removing factory bloat (McAfee, Candy Crush, etc.)
-> and fixing misconfigured power plans.
+Safe, Competitive and Full refuse to run before loading the mutation modules. Legacy restore cannot guarantee exact recovery. No performance gain has been established for this snapshot.
 
----
+## Roadmap
 
-## 🔧 Tweaks Reference
+Verify capture and restore in a disposable VM before enabling any apply path. Appx removal remains `manual-external`.
+
+## Historical reference
+
+The entries below describe the disabled implementation. They are not instructions for changing your machine. The original procedure called for a manual restore point (`sysdm.cpl` → System Protection → Create) and testing away from production. The legacy apply path attempted restore-point creation, wrote to `logs/` and exported registry backups to `backups/<timestamp>.reg`.
+
+<details>
+<summary>Disabled PowerShell commands and legacy restore</summary>
+
+```text
+# Historical apply commands (currently disabled):
+# From an elevated PowerShell (Win+X → "Terminal (Admin)")
+cd "PROJECT_DIR"
+Set-ExecutionPolicy -Scope Process Bypass
+.\WinTweaks.ps1 -Mode Safe          # Legacy baseline
+.\WinTweaks.ps1 -Mode Competitive   # May affect other applications
+.\WinTweaks.ps1 -Mode Full          # Everything including privacy/telemetry
+
+# Legacy partial recovery:
+.\WinTweaks-Restore.ps1
+```
+
+</details>
+
+### Modes explained
+
+| Disabled mode | Proposed changes | Risks to review |
+|---|---|---|
+| Safe | Services, Ultimate Performance, Game DVR, mouse acceleration and network throttling | Power use and loss of service functionality |
+| Competitive | Safe plus SysMain, MPO, HAGS, BCD timers, Nagle, NIC power and mouse polling | Games and streaming tools may misbehave |
+| Full | Competitive plus telemetry, Cortana, UWP apps and visual effects | Search and Store apps may break |
+
+## Tweaks Reference
 
 ### Power (all modes)
 
 - **Ultimate Performance power plan** — unlocks the hidden plan and activates
   it. Default Balanced/High Performance plans throttle CPU. Source: Microsoft
   *powercfg* docs.
-- **Disable hibernation** (`powercfg -h off`) — frees 4-32 GB of disk, slightly
-  faster shutdown. You lose Hibernate as a power option (Sleep still works).
+- **Disable hibernation** (`powercfg -h off`) — removes the hibernation file. You lose Hibernate as a power option (Sleep still works).
 - **Disable Windows wake timers** — prevents scheduled tasks from waking the
   PC during gameplay.
 - **USB selective suspend → Disabled** — prevents USB power saving which
@@ -114,7 +102,7 @@ retained for historical compatibility but is not an exact rollback mechanism.
 
 ### Services (Safe+)
 
-Disabled services and **why** (all safe on a gaming desktop with internet):
+Services targeted by the legacy modes. Check dependencies before considering any service change.
 
 | Service | Why disable |
 |---------|-------------|
@@ -130,19 +118,18 @@ Disabled services and **why** (all safe on a gaming desktop with internet):
 | `Fax` | Fax service (it's 2026) |
 | `RemoteRegistry` | Remote registry access (security risk) |
 | `TabletInputService` | Touch/pen input |
-| `WerSvc` | Windows Error Reporting (you don't need this) |
+| `WerSvc` | Windows Error Reporting |
 | `PcaSvc` | Program Compatibility Assistant |
-| `SCardSvr` | Smart cards (you don't have one) |
-| `WbioSrvc` | Biometric (you don't have one) |
+| `SCardSvr` | Smart cards |
+| `WbioSrvc` | Biometric |
 | `RetailDemo` | Retail demo content |
 | `Sgrmbroker` | System Guard runtime monitor |
 
 ### Registry: Gaming (all modes)
 
-- **GameDVR / Game Bar OFF** — Windows' built-in recording overlay steals
-  5-15% of GPU on some games. Source: MS docs, community testing.
+- **GameDVR / Game Bar OFF** — targets background recording. Source: MS docs, community testing.
 - **Hardware-Accelerated GPU Scheduling (HAGS)** — let GPU manage its own
-  memory. Helps on RTX 20+/RX 6000+. **Requires reboot.**
+  memory. Results depend on the GPU and driver. **Requires reboot.**
 - **Games task in SystemProfile** — bump GPU Priority to 8, Priority to 6.
   Tells Windows scheduler to favor games. Source: MS `SystemProfile\Tasks\Games`.
 - **NetworkThrottlingIndex = 0xFFFFFFFF** — disable multimedia network
@@ -172,25 +159,24 @@ Run via `bcdedit`. **All require reboot.**
 - `disabledynamictick yes` — disable HPET migration, use TSC.
 - `useplatformtick yes` — use platform timer.
 - `tscsyncpolicy enhanced` — better TSC sync across cores.
-- `disabledhcp yes` — skip DHCP from boot (unrelated to gaming but harmless).
+- `disabledhcp yes` — skip DHCP from boot.
 
 ### Bloatware Removal (Full only)
 
 Uninstalls default UWP apps: Candy Crush, Disney+, TikTok, Spotify ad,
 LinkedIn, Microsoft Solitaire, etc. Uses `Get-AppxPackage` and removes for
-**current user only** (system apps are protected). Reversible by reinstalling
-from Microsoft Store.
+**current user only** (system apps are protected). Recovery may require manual reinstallation from the Microsoft Store.
 
 ### MPO Disable (Competitive+)
 
 `HKLM\SOFTWARE\Microsoft\Windows\.../MultiPlaneOverlay\...` = 0
 
-Disables Multi-Plane Overlay. **Fixes for:**
+Disables Multi-Plane Overlay. Reported symptoms under investigation include
 - Chrome/firefox/edge flicker on Win11 22H2+
 - Random stutter on RTX 30/40 + some drivers
 - Black screen flashes
 
-**Risk:** very rarely breaks some compositing. Most people never notice.
+**Risk:** may disrupt desktop compositing.
 
 ### Visual Effects (Full only)
 
@@ -200,13 +186,13 @@ You lose: window animations, taskbar transparency, fade effects.
 
 ---
 
-## 📁 Project Structure
+## Project Structure
 
 ```
 WinTweaks/
 ├── README.md                  ← you are here
 ├── WinTweaks.ps1              ← main entry point
-├── WinTweaks-Restore.ps1      ← undo script
+├── WinTweaks-Restore.ps1      ← legacy restore script
 ├── src/                       ← tweak modules (sourced by main script)
 │   ├── Core.ps1               ← admin check, logging, backup, restore point
 │   ├── Plan.ps1               ← pure versioned plans; no host I/O
@@ -222,12 +208,12 @@ WinTweaks/
 │   └── VisualEffects.ps1
 ├── tests/                     ← dry-run/fail-closed and state round-trip tests
 ├── backups/                   ← auto-populated with .reg files (legacy apply)
-└── logs/                      ← auto-populated with .log files
+└── logs/                      ← auto-populated with .log files (legacy apply)
 ```
 
 ---
 
-## 🧪 What I Verified
+## Reference sources
 
 | Tweak | Source / Tested |
 |-------|-----------------|
@@ -239,22 +225,13 @@ WinTweaks/
 | Services to disable | AtlasOS / ReviOS / Ghost Spectre service lists (cross-referenced) |
 | MPO registry path | Microsoft DirectX docs, NVIDIA/AMD community posts |
 
-I did **not** invent these. They're well-documented. The NideOS marketing
-is the lie, not the tweaks themselves.
-
----
-
-## 🤝 Credits / Sources
+## Credits / Sources
 
 - Chris Titus Tech — Windows utility philosophy
 - AtlasOS / ReviOS / Ghost Spectre — debloat service lists
 - Microsoft Docs — `powercfg`, `bcdedit`, registry key meanings
 - Carrot Industries / OptimalWindows / TechPowerUp forum wisdom
-- NideOS — for inspiring the name "the real one"
 
----
+## License
 
-## 📜 License
-
-MIT. Do what you want. If you sell this, you're a con artist. If you share
-it, you're helping.
+[MIT](./LICENSE) · No warranty.
